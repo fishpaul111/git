@@ -1,0 +1,31 @@
+[core]
+	whitespace = cr-at-eol,tab-in-indent,blank-at-eol,blank-at-eof,space-before-tab
+
+[pull]
+	ff = true
+	rebase = true
+[fetch]
+	recurseSubmodules = false
+	prune = true
+[rebase]
+	autoStash = true
+	autosquash = false
+	updateRefs = true
+[log]
+	follow = true
+[status]
+	submoduleSummary = true
+
+[pretty]
+	logg-format = %C(auto)%h%d %s %C(brightblack)(%cs | %an)%C(reset)
+
+[color]
+	ui = true
+[alias]
+	k = !gitk --exclude=refs/notes/* --all &
+	smu = submodule update --init --recursive
+	ca = commit --amend
+	loggs = log --graph --abbrev-commit --format=logg-format --abbrev=8 --decorate --exclude=refs/notes/* --exclude=refs/agents/* --all
+	logg = loggs --max-count=30
+	showfiles = show --name-status
+	showdiff = show --abbrev-commit
