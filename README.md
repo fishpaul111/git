@@ -12,5 +12,7 @@ Add further configurations or override the existing configurations below the inc
 ## Recommendations
 Use with `delta` to take advantage of the existing configurations in `base.gitconfig`
 
-```sudo apt install delta```
+```bash
+sudo apt install delta
+```
 
