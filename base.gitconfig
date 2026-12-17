@@ -1,30 +1,42 @@
 [core]
-	whitespace = cr-at-eol,tab-in-indent,blank-at-eol,blank-at-eof,space-before-tab
+  pager = delta
+  whitespace = cr-at-eol,tab-in-indent,blank-at-eol,blank-at-eof,space-before-tab
 
 [pull]
-	ff = true
-	rebase = true
+  ff = true
+  rebase = true
 [fetch]
-	recurseSubmodules = false
-	prune = true
+  recurseSubmodules = false
+  prune = true
 [rebase]
-	autoStash = true
-	autosquash = false
-	updateRefs = true
+  autoStash = true
+  autosquash = false
+  updateRefs = true
 [log]
-	follow = true
+  follow = true
 [status]
-	submoduleSummary = true
+  submoduleSummary = true
 
 [pretty]
   logg-format = %C(auto)%h%d %s %C(brightblack)(%cs | %an)%C(reset)
 [color]
-	ui = true
+  ui = true
 
 [alias]
-	smu = submodule update --init --recursive
-	ca = commit --amend
-	loggs = log --graph --abbrev-commit --format=logg-format --abbrev=8 --decorate --exclude=refs/notes/* --exclude=refs/agents/* --all
-	logg = loggs --max-count=30
-	showfiles = show --name-status
-	showdiff = show --abbrev-commit
+  smu = submodule update --init --recursive
+  ca = commit --amend
+  loggs = log --graph --abbrev-commit --format=logg-format --abbrev=8 --decorate --exclude=refs/notes/* --exclude=refs/agents/* --all
+  logg = loggs --max-count=30
+  showfiles = show --name-status
+  showdiff = show --abbrev-commit
+
+# Delta configuration
+[interactive]
+  diffFilter = delta --color-only
+[delta]
+  navigate = true
+  light = false
+  side-by-side = true
+  line-numbers = true
+  zero-style = dim syntax
+
