@@ -1,5 +1,6 @@
 [core]
-  pager = delta
+  # Use delta but fall back to less
+  pager = "if command -v delta >/dev/null 2>&1; then delta; else less; fi"
   whitespace = cr-at-eol,tab-in-indent,blank-at-eol,blank-at-eof,space-before-tab
 
 [pull]
@@ -32,7 +33,8 @@
 
 # Delta configuration
 [interactive]
-  diffFilter = delta --color-only
+  # Use delta but fall back to cat
+  diffFilter = "if command -v delta >/dev/null 2>&1; then delta --color-only; else cat; fi"
 [delta]
   navigate = true
   light = false
