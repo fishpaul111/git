@@ -13,11 +13,16 @@
   autoStash = true
   autosquash = false
   updateRefs = true
+[merge]
+  conflictStyle = zdiff3
 [log]
   follow = true
-[status]
-  submoduleSummary = true
+[pager]
+  blame = "if command -v delta >/dev/null 2>&1; then delta; else less; fi"
 
+[interactive]
+  # Use delta but fall back to cat
+  diffFilter = "if command -v delta >/dev/null 2>&1; then delta --color-only; else cat; fi"
 [pretty]
   logg-format = %C(auto)%h%d %s %C(brightblack)(%cs | %an)%C(reset)
 [color]
@@ -26,15 +31,19 @@
 [alias]
   smu = submodule update --init --recursive
   ca = commit --amend
+  # logg(s): display commit history as a graph
   loggs = log --graph --abbrev-commit --format=logg-format --abbrev=8 --decorate --exclude=refs/notes/* --exclude=refs/agents/* --all
   logg = loggs --max-count=30
-  showfiles = show --name-status
-  showdiff = show --abbrev-commit
+  # istatus: interactive git status using delta tui
+  istatus = "!f() { if command -v delta >/dev/null 2>&1; then delta tui \"$@\"; else git status \"$@\"; fi; }; f"
+  # ishow: interactive git show
+  ishow = "-c pager.show='if command -v delta >/dev/null 2>&1; then delta tui; else less; fi' show"
+  # idiff: interactive git diff
+  idiff = "-c pager.diff='if command -v delta >/dev/null 2>&1; then delta tui; else less; fi' diff"
+  # udiff: unified git diff
+  udiff = -c delta.side-by-side=false diff
 
 # Delta configuration
-[interactive]
-  # Use delta but fall back to cat
-  diffFilter = "if command -v delta >/dev/null 2>&1; then delta --color-only; else cat; fi"
 [delta]
   features = lukin
   navigate = true
@@ -42,7 +51,6 @@
   side-by-side = true
   line-numbers = true
   zero-style = dim syntax
-
 [delta "lukin"]
   dark = true
   true-color = always
@@ -63,3 +71,4 @@
   line-numbers-zero-style = "#696969"
   line-numbers-minus-style = "#FF5252"
   line-numbers-plus-style = "#49F571"
+
