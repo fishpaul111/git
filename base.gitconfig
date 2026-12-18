@@ -36,9 +36,30 @@
   # Use delta but fall back to cat
   diffFilter = "if command -v delta >/dev/null 2>&1; then delta --color-only; else cat; fi"
 [delta]
+  features = lukin
   navigate = true
   light = false
   side-by-side = true
   line-numbers = true
   zero-style = dim syntax
 
+[delta "lukin"]
+  dark = true
+  true-color = always
+  minus-style = syntax "#260D0D"
+  minus-emph-style = syntax bold "#521A1A"
+  plus-style = syntax "#0B2511"
+  plus-emph-style = syntax bold "#184F24"
+  commit-style = "#47DDFF" bold
+  commit-decoration-style = "#40C4FF" box
+  file-style = "#47DDFF" bold
+  file-decoration-style = "#40C4FF" box
+  hunk-header-style = file line-number syntax
+  hunk-header-file-style = "#E040FB" bold
+  hunk-header-line-number-style = "#40C4FF"
+  hunk-header-decoration-style = "#E040FB" box
+  line-numbers-left-style = "#696969"
+  line-numbers-right-style = "#696969"
+  line-numbers-zero-style = "#696969"
+  line-numbers-minus-style = "#FF5252"
+  line-numbers-plus-style = "#49F571"
