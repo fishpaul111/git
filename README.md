@@ -10,6 +10,7 @@ Make sure to use the absolute path to where this repo is cloned.
 Add further configurations or override the existing configurations below the include.
 
 ## Recommendations
+### Git Delta
 Install [git-delta](https://dandavison.github.io/delta/installation.html) to use the delta
 settings in `base.gitconfig`. If delta is unavailable, Git falls back to `less` and
 interactive diffs.
@@ -26,3 +27,8 @@ On Windows, install delta separately for Git for Windows:
 winget install dandavison.delta
 delta --version
 ```
+
+### Optional Zsh Git pickers
+It is recommended to use fuzzy search widgets to make git cli even better.
+See the [Zsh README](https://github.com/fishpaul111/zsh#optional-fuzzy-git-pickers)
+for setup and shortcuts.
