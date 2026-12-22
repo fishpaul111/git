@@ -1,4 +1,8 @@
 # Base Git Configuration
+
+Download examples assume x86-64 (Intel/AMD) Linux or WSL. On ARM64, use the corresponding release
+files and checksums. Commands that install packages by name or build from source stay the same.
+
 Include `base.gitconfig` at the top of your default `.gitconfig`.
 
 ```
@@ -15,7 +19,7 @@ Install [git-delta](https://dandavison.github.io/delta/installation.html) to use
 settings in `base.gitconfig`. If delta is unavailable, Git falls back to `less` and
 interactive diffs.
 
-On Ubuntu/WSL (x86-64), install the official release:
+On Debian/Ubuntu or WSL, install the official release:
 ```bash
 curl -fLO https://github.com/dandavison/delta/releases/download/0.24.0/git-delta_0.24.0_amd64.deb
 sudo apt install ./git-delta_0.24.0_amd64.deb
